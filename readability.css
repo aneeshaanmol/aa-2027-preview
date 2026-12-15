@@ -383,6 +383,23 @@ input::placeholder,textarea::placeholder{text-overflow:ellipsis}
 .mainnav ul a.on::before{content:none}
 }
 
+/* Dec 15 (GATE_MOBILE_COMPACT): phones only. Tighter spacing inside the gate card and the card lifted so the hotel pools show below it. Text, fonts, frame and colors unchanged. */
+@media (max-width:760px){
+#gate{padding-bottom:calc(20px + 15vh)}
+#gate:not(.gx){background-position:55% 96%}
+.gbox{padding:20px 22px 24px}
+.gbox.gv2 .rule{margin:14px auto}
+.gbox.gv2 .gsub,.gbox .gsub{margin-bottom:12px}
+.gbox form{gap:10px}
+.gerr:empty{min-height:0;margin-top:0}
+}
+
+/* Dec 15 MOCKUP (GATE_CARD_CENTER_DESKTOP): desktop card centered both ways, flat even veil at the existing .2 strength instead of the one-sided gradient. */
+@media (min-width:761px){
+#gate{justify-content:center;align-items:center}
+#gate{background-image:linear-gradient(rgba(24,54,91,.2),rgba(24,54,91,.2)),url(intro/v4/hero-desktop.jpg)}
+}
+
 /* Dec 15 (STAY_BOOKING_LINKS_LINE): Your Stay's booking sentence sits on its own line in the same lead type. */
 .stayc .staynext{display:block;margin-top:.75em}
 
