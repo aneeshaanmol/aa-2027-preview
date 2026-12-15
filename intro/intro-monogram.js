@@ -1,7 +1,9 @@
 /* Intro v5 (INTRO_MONOGRAM_V5 in build.py). After the correct password, on ivory paper, an A (infinity) A monogram draws itself
    (Bodoni Moda A outlines drawn then filled in navy, the infinity drawn as one gold hairline). The infinity then opens as a window onto
    the Myconian terraces, which move with a subtle depth parallax (WebGL, depth map from Depth Anything) and drifting haze, and the
-   scene dissolves into the page. About 5.5 s. Once per browser session. Restore files: _restore/before-intro-monogram-v5-1214/ */
+   scene dissolves into the page. About 5.5 s. Once per browser session. Restore files: _restore/before-intro-monogram-v5-1214/
+   v6 (INTRO_REVEAL_HOME_V6, introCfg.reveal): no hotel image. The ivory paper gets an infinity-shaped hole that grows until the live
+   home page underneath is fully revealed. About 3 s. Restore: _restore/before-intro-reveal-home-1215/ */
 (function(){
 var AA=window.AA=window.AA||{},de=document.documentElement,KEY='aa_intro_seen';
 if(AA.intro===false)return;
@@ -11,7 +13,7 @@ var RM=false;try{RM=matchMedia('(prefers-reduced-motion: reduce)').matches}catch
 function slowNet(){var c=navigator.connection||navigator.mozConnection||navigator.webkitConnection;if(!c)return false;
   return !!c.saveData||/(^|-)(2g|3g)$/.test(String(c.effectiveType||''))}
 var C=AA.introCfg||{},DIR=C.dir||'intro/v4/',V5=C.v5dir||'intro/v5/',WIN_AT=(C.winAt||2.0)*1000,DISSOLVE_AT=(C.dissolveAt||4.3)*1000,
-    DISSOLVE=C.dissolve||1.2,FAST=C.fast||0.6,GATE_FADE=C.gate||600,STILL_HOLD=C.hold||1500,MAX_RUN=C.max||9000;
+    DISSOLVE=C.dissolve||1.2,REVEAL=!!C.reveal,FAST=C.fast||0.6,GATE_FADE=C.gate||600,STILL_HOLD=C.hold||1500,MAX_RUN=C.max||9000;
 var MONO="<svg class=\"m5\" viewBox=\"0 0 4600 1700\" aria-hidden=\"true\"><g class=\"m5-a m5-a1\"><path pathLength=\"1\" transform=\"translate(114 1600) scale(1 -1)\" d=\"M404.12566220760345 483.6587017774582V492.6831158399582H1024.4531391859055V483.6587017774582ZM798.5948586463928 1529.8564453125 1325.7487474679947 9.0244140625H1469.5782989263535V0H861.2336733341217V9.0244140625H1067.424731016159L670.8851314783096 1237.2755019664764L240.81639552116394 9.0244140625H479.1263704299927V0H39.08617091178894V9.0244140625H230.71191622428543L762.681919336319 1529.8564453125Z\"/></g><g class=\"m5-a m5-a2\"><path pathLength=\"1\" transform=\"translate(2981 1600) scale(1 -1)\" d=\"M404.12566220760345 483.6587017774582V492.6831158399582H1024.4531391859055V483.6587017774582ZM798.5948586463928 1529.8564453125 1325.7487474679947 9.0244140625H1469.5782989263535V0H861.2336733341217V9.0244140625H1067.424731016159L670.8851314783096 1237.2755019664764L240.81639552116394 9.0244140625H479.1263704299927V0H39.08617091178894V9.0244140625H230.71191622428543L762.681919336319 1529.8564453125Z\"/></g><path class=\"m5-inf\" pathLength=\"1\" transform=\"translate(2300 835)\" d=\"M0.0 -0.0 L8.5 -8.5 L17.0 -17.0 L25.6 -25.5 L34.2 -34.0 L42.8 -42.4 L51.5 -50.8 L60.2 -59.2 L69.1 -67.6 L78.0 -75.8 L87.0 -84.1 L96.2 -92.2 L105.5 -100.3 L114.9 -108.3 L124.5 -116.2 L134.2 -124.0 L144.1 -131.7 L154.2 -139.2 L164.5 -146.6 L175.0 -153.8 L185.7 -160.8 L196.7 -167.7 L207.8 -174.3 L219.3 -180.7 L230.9 -186.8 L242.8 -192.7 L255.0 -198.2 L267.5 -203.4 L280.2 -208.2 L293.2 -212.7 L306.4 -216.7 L319.9 -220.2 L333.7 -223.3 L347.6 -225.8 L361.8 -227.7 L376.2 -229.0 L390.8 -229.7 L405.6 -229.7 L420.4 -229.0 L435.4 -227.5 L450.3 -225.2 L465.3 -222.0 L480.2 -218.0 L494.9 -213.1 L509.5 -207.2 L523.8 -200.5 L537.8 -192.7 L551.3 -184.0 L564.3 -174.4 L576.7 -163.8 L588.4 -152.3 L599.4 -139.9 L609.5 -126.7 L618.6 -112.7 L626.7 -98.0 L633.6 -82.7 L639.5 -66.8 L644.0 -50.5 L647.3 -33.9 L649.3 -17.0 L650.0 -0.0 L649.3 17.0 L647.3 33.9 L644.0 50.5 L639.5 66.8 L633.6 82.7 L626.7 98.0 L618.6 112.7 L609.5 126.7 L599.4 139.9 L588.4 152.3 L576.7 163.8 L564.3 174.4 L551.3 184.0 L537.8 192.7 L523.8 200.5 L509.5 207.2 L494.9 213.1 L480.2 218.0 L465.3 222.0 L450.3 225.2 L435.4 227.5 L420.4 229.0 L405.6 229.7 L390.8 229.7 L376.2 229.0 L361.8 227.7 L347.6 225.8 L333.7 223.3 L319.9 220.2 L306.4 216.7 L293.2 212.7 L280.2 208.2 L267.5 203.4 L255.0 198.2 L242.8 192.7 L230.9 186.8 L219.3 180.7 L207.8 174.3 L196.7 167.7 L185.7 160.8 L175.0 153.8 L164.5 146.6 L154.2 139.2 L144.1 131.7 L134.2 124.0 L124.5 116.2 L114.9 108.3 L105.5 100.3 L96.2 92.2 L87.0 84.1 L78.0 75.8 L69.1 67.6 L60.2 59.2 L51.5 50.8 L42.8 42.4 L34.2 34.0 L25.6 25.5 L17.0 17.0 L8.5 8.5 L0.0 0.0 L-8.5 -8.5 L-17.0 -17.0 L-25.6 -25.5 L-34.2 -34.0 L-42.8 -42.4 L-51.5 -50.8 L-60.2 -59.2 L-69.1 -67.6 L-78.0 -75.8 L-87.0 -84.1 L-96.2 -92.2 L-105.5 -100.3 L-114.9 -108.3 L-124.5 -116.2 L-134.2 -124.0 L-144.1 -131.7 L-154.2 -139.2 L-164.5 -146.6 L-175.0 -153.8 L-185.7 -160.8 L-196.7 -167.7 L-207.8 -174.3 L-219.3 -180.7 L-230.9 -186.8 L-242.8 -192.7 L-255.0 -198.2 L-267.5 -203.4 L-280.2 -208.2 L-293.2 -212.7 L-306.4 -216.7 L-319.9 -220.2 L-333.7 -223.3 L-347.6 -225.8 L-361.8 -227.7 L-376.2 -229.0 L-390.8 -229.7 L-405.6 -229.7 L-420.4 -229.0 L-435.4 -227.5 L-450.3 -225.2 L-465.3 -222.0 L-480.2 -218.0 L-494.9 -213.1 L-509.5 -207.2 L-523.8 -200.5 L-537.8 -192.7 L-551.3 -184.0 L-564.3 -174.4 L-576.7 -163.8 L-588.4 -152.3 L-599.4 -139.9 L-609.5 -126.7 L-618.6 -112.7 L-626.7 -98.0 L-633.6 -82.7 L-639.5 -66.8 L-644.0 -50.5 L-647.3 -33.9 L-649.3 -17.0 L-650.0 -0.0 L-649.3 17.0 L-647.3 33.9 L-644.0 50.5 L-639.5 66.8 L-633.6 82.7 L-626.7 98.0 L-618.6 112.7 L-609.5 126.7 L-599.4 139.9 L-588.4 152.3 L-576.7 163.8 L-564.3 174.4 L-551.3 184.0 L-537.8 192.7 L-523.8 200.5 L-509.5 207.2 L-494.9 213.1 L-480.2 218.0 L-465.3 222.0 L-450.3 225.2 L-435.4 227.5 L-420.4 229.0 L-405.6 229.7 L-390.8 229.7 L-376.2 229.0 L-361.8 227.7 L-347.6 225.8 L-333.7 223.3 L-319.9 220.2 L-306.4 216.7 L-293.2 212.7 L-280.2 208.2 L-267.5 203.4 L-255.0 198.2 L-242.8 192.7 L-230.9 186.8 L-219.3 180.7 L-207.8 174.3 L-196.7 167.7 L-185.7 160.8 L-175.0 153.8 L-164.5 146.6 L-154.2 139.2 L-144.1 131.7 L-134.2 124.0 L-124.5 116.2 L-114.9 108.3 L-105.5 100.3 L-96.2 92.2 L-87.0 84.1 L-78.0 75.8 L-69.1 67.6 L-60.2 59.2 L-51.5 50.8 L-42.8 42.4 L-34.2 34.0 L-25.6 25.5 L-17.0 17.0 L-8.5 8.5 L-0.0 0.0Z\"/></svg>";
 var root,skip,dev,state='idle',T={},useStill=false,ready=false,img=null,dep=null,gl=null,raf=0,glT0=0,cv=null;
 function q(s){return root.querySelector(s)}
@@ -24,14 +26,14 @@ function build(){
   if(root)return;
   dev=(innerHeight>innerWidth)?'mobile':'desktop';
   useStill=RM||slowNet();
-  root=document.createElement('div');root.id='aaintro';root.className='v5 '+dev;
+  root=document.createElement('div');root.id='aaintro';root.className='v5 '+(REVEAL?'v6 ':'')+dev;
   root.style.setProperty('--ai-dissolve',DISSOLVE+'s');root.style.setProperty('--ai-fast',FAST+'s');
-  root.innerHTML='<div class="w5" aria-hidden="true"><canvas class="w5-gl"></canvas><img class="w5-img" alt=""></div>'
+  root.innerHTML=(REVEAL?'<div class="p6" aria-hidden="true"></div>':'<div class="w5" aria-hidden="true"><canvas class="w5-gl"></canvas><img class="w5-img" alt=""></div>')
     +'<div class="m5wrap">'+MONO+'</div>'
     +'<button type="button" class="ai-skip">Skip Intro</button>';
   skip=q('.ai-skip');skip.addEventListener('click',function(){finish(true)});
   document.body.appendChild(root);
-  if(!useStill)preload();
+  if(!useStill&&!REVEAL)preload();
 }
 /* WebGL depth parallax: one image, its depth map, a slow camera drift and push, and drifting ivory haze in the distance */
 var VS='attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
@@ -72,6 +74,7 @@ function glInit(){
 function frame(now){if(state!=='run'&&!root.classList.contains('ai-dissolve'))return;if(!glT0)glT0=now;gl.uniform1f(gl.uT,(now-glT0)/1000);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);raf=requestAnimationFrame(frame)}
 function openWindow(){
   if(state!=='run')return;
+  if(REVEAL){root.classList.add('win');T.end=setTimeout(function(){finish(false)},DISSOLVE_AT-WIN_AT);return}   /* v6: the hole in the paper opens onto the home page */
   if(!ready){T.end=setTimeout(function(){finish(false)},250);return}   /* hotel image not loaded: monogram only, then the page */
   if(glInit()){root.classList.add('gl');gl.uniform1f(gl.uT,0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);raf=requestAnimationFrame(frame)}
   else{var i=q('.w5-img');i.src=img.src;root.classList.add('flat')}
@@ -91,6 +94,7 @@ function start(gate){
   setTimeout(function(){if(state==='run'){root.classList.add('live');var a=document.activeElement;if(a&&a!==document.body&&a.blur)a.blur()}},GATE_FADE);
   T.max=setTimeout(function(){finish(false)},MAX_RUN);
   if(useStill){root.classList.add('still');T.hold=setTimeout(function(){finish(false)},STILL_HOLD);return}
+  if(REVEAL&&window.AAHero&&AAHero.go){try{AAHero.go(0,true)}catch(e){}}
   root.classList.add('run');
   T.win=setTimeout(openWindow,WIN_AT);
 }

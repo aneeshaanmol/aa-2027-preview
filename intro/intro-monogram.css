@@ -44,3 +44,26 @@
 #aaintro.v5.win .ai-skip{color:#F7F4ED;text-shadow:0 1px 12px rgba(17,41,74,.55);transition:color .6s ease 1.15s}
 #aaintro.v5.win .ai-skip::after{background:rgba(247,244,237,.55)}
 @media (prefers-reduced-motion:reduce){#aaintro.v5 *{animation:none!important}}
+
+/* v6 (INTRO_REVEAL_HOME_V6): no hotel image. The overlay itself is clear; an ivory paper layer covers the page and an infinity-shaped
+   hole (plus a late circle that clears the centre pinch) grows in it until the live home page is fully revealed. No opacity here
+   except the shared fades. Timeline: draw 0.1 to 1.35 s, open 1.5 to 2.7 s, overlay removed about 3.0 s. */
+#aaintro.v5.v6{background:transparent}
+#aaintro.v6 .p6{position:absolute;inset:-2px;background:#F7F4ED;
+  -webkit-mask-image:linear-gradient(#000,#000),url(v5/inf-mask.svg),radial-gradient(circle closest-side,#000 90%,transparent 100%);
+          mask-image:linear-gradient(#000,#000),url(v5/inf-mask.svg),radial-gradient(circle closest-side,#000 90%,transparent 100%);
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;
+  -webkit-mask-size:100% 100%,0 0,0 0;mask-size:100% 100%,0 0,0 0;
+  -webkit-mask-composite:source-out,source-over;mask-composite:subtract,add}
+#aaintro.v6.win .p6{animation:p6-open 1.2s cubic-bezier(.62,0,.24,1) both}
+@keyframes p6-open{
+  0%{-webkit-mask-size:100% 100%,calc(var(--mw)*.287) auto,0 0;mask-size:100% 100%,calc(var(--mw)*.287) auto,0 0}
+  55%{-webkit-mask-size:100% 100%,calc(var(--mw)*.287*4.6) auto,0 0;mask-size:100% 100%,calc(var(--mw)*.287*4.6) auto,0 0}
+  100%{-webkit-mask-size:100% 100%,calc(var(--mw)*.287*14) auto,330vmax 330vmax;mask-size:100% 100%,calc(var(--mw)*.287*14) auto,330vmax 330vmax}}
+#aaintro.v6.run .m5-a path{animation:m5-draw .85s .1s cubic-bezier(.45,0,.3,1) both,m5-fill .6s .6s ease both}
+#aaintro.v6.run .m5-a2 path{animation-delay:.22s,.75s}
+#aaintro.v6.run .m5-inf{animation:m5-draw 1.0s .3s cubic-bezier(.45,0,.35,1) both}
+#aaintro.v6.win .m5-inf{animation:m5-fadeout .3s ease both}
+#aaintro.v6.win .m5-a1{animation:m5-part-l .7s .05s cubic-bezier(.4,0,.2,1) both}
+#aaintro.v6.win .m5-a2{animation:m5-part-r .7s .05s cubic-bezier(.4,0,.2,1) both}
+#aaintro.v6.win .ai-skip{transition:color .4s ease .5s}
