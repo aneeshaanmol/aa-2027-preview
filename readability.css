@@ -383,6 +383,9 @@ input::placeholder,textarea::placeholder{text-overflow:ellipsis}
 .mainnav ul a.on::before{content:none}
 }
 
+/* Dec 15 (STAY_BOOKING_LINKS_LINE): Your Stay's booking sentence sits on its own line in the same lead type. */
+.stayc .staynext{display:block;margin-top:.75em}
+
 /* Dec 15 (GATE_AERIAL_COVER, default off): gate cover is the AI golden-hour aerial of the venue. Same navy veil gradients as the current gate; only the photo and its framing change. */
 #gate{background:linear-gradient(90deg,rgba(24,54,91,.05) 0%,rgba(24,54,91,.2) 55%,rgba(24,54,91,.5) 100%),url(intro/v4/hero-desktop.jpg) 34% 50%/cover}
 @media (max-width:760px){#gate{background:linear-gradient(180deg,rgba(24,54,91,.05) 0%,rgba(24,54,91,.3) 45%,rgba(24,54,91,.6) 100%),url(intro/v4/hero-mobile.jpg) 55% 82%/auto 140%}}
