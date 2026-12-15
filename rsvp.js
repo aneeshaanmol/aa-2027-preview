@@ -83,6 +83,7 @@ function render(){
   $('guests').innerHTML=h;
   var p=data.party||{};
   $('com').value=p.notes||'';
+  if($('cem'))$('cem').value='';   // never prefilled with an email on file
   Array.prototype.forEach.call(document.querySelectorAll('#rsvpform input,#rsvpform textarea,#rsvpform button[type=submit]'),function(i){i.disabled=!open});
   var any=data.guests.some(function(g){return Object.keys(g.responses).some(function(k){return g.responses[k]})});
   $('savebtn').textContent='Send RSVP';
@@ -96,8 +97,11 @@ $('rsvpform').addEventListener('submit',function(e){e.preventDefault();
   var miss=[];data.guests.forEach(function(g,gi){g.invited.forEach(function(ev){if(!gs[gi].responses[ev])miss.push(g.first)});if(g.invited.some(function(k){return gs[gi].responses[k]==='yes'})&&!gs[gi].meal)miss.push(g.first+' (meal)')});
   var er=$('saveerr');
   if(miss.length){er.textContent='Please answer every event, and choose vegetarian or non-vegetarian for each guest who is attending. Still needed: '+miss.filter(function(v,i,a){return a.indexOf(v)===i}).join(', ')+'.';return}
+  var em=$('cem')?$('cem').value.trim():'';
+  if(em&&!/^[^@\s,;]+@[^@\s,;]+\.[^@\s,;]+$/.test(em)){er.textContent='Please check the email address for your confirmation, or leave it blank.';$('cem').focus();return}
   er.textContent='';$('savebtn').disabled=true;
-  AA.call('submit',{partyId:data.partyId,name:typed,guests:gs,party:{notes:$('com').value}}).then(function(r){
+  var payload={partyId:data.partyId,name:typed,guests:gs,party:{notes:$('com').value}};if(em)payload.email=em;
+  AA.call('submit',payload).then(function(r){
     $('savebtn').disabled=false;
     if(r&&r.ok){$('thanksline').textContent=$('thanksline').getAttribute('data-msg')||'Thank you, your RSVP is saved.';show('s4')}
     else er.textContent=(r&&r.error==='closed')?'RSVPs are now closed. Please email aneesha.anmol@gmail.com.':'Sorry, that did not save. Please try again.';
