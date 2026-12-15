@@ -383,6 +383,10 @@ input::placeholder,textarea::placeholder{text-overflow:ellipsis}
 .mainnav ul a.on::before{content:none}
 }
 
+/* Dec 15 (DRESS_CODE_TAGS_MATCH): both schedule dress code tags use one box: navy hairline border, solid paper fill, same Jost caps. On phones both span the text column so they read as a pair even when one wraps. */
+.timeline .tag,.timeline .tag.white{background:var(--paper);border:1px solid var(--navy);color:var(--navy)}
+@media (max-width:760px){.timeline .tag{display:block;box-sizing:border-box;width:100%;margin-right:0}}
+
 /* Dec 15 (STAY_MOBILE_COHESIVE): phones only. The Your Stay lead is centered under its centered heading at a calmer size, like the other
    sections' centered intros; Stay a Little Longer stays left like the list items below. 32px above and below the gold hairline. */
 @media (max-width:760px){
