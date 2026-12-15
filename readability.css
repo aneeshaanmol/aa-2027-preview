@@ -373,5 +373,11 @@ input::placeholder,textarea::placeholder{text-overflow:ellipsis}
 /* RSVP page deadline line (RSVP_PAGE_LINE_V2): one line on phones. */
 .pagehead b.rpl2{white-space:nowrap}
 
+/* Dec 14 (HOME_PHOTO_CAPTIONS_OFF): no caption under the home photos. The progress bar keeps its centered place and the counter sits beside it. */
+.hctl.nocap{grid-template-columns:1fr minmax(220px,360px) 1fr}
+.hctl.nocap .segs{grid-column:2;order:0}
+.hctl.nocap .hcount{grid-column:3}
+@media (max-width:760px){.hctl.nocap{grid-template-columns:1fr auto}.hctl.nocap .segs{grid-column:1}.hctl.nocap .hcount{grid-column:2}}
+
 /* Dec 14 (OUTFIT_TABS_NOT_STICKY_MOBILE): the event tab bar on Outfit Inspiration scrolls away on phones. Desktop stays sticky. */
 @media (max-width:900px){.jump{position:static!important;top:auto!important}}
