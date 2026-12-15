@@ -1,0 +1,31 @@
+/* Cinematic opening (Dec 14). Only loaded when CINEMATIC_INTRO = True in build.py.
+   The fades below are the one place opacity is used on the site (Aneesha asked for fades and dissolves here). */
+html.aa-gated body>div#aaintro,html.locked body>div#aaintro{display:block!important}
+html.aa-intro,html.aa-intro body{overflow:hidden}
+#aaintro{position:fixed;inset:0;z-index:998;background:#18365B;visibility:hidden;overflow:hidden;pointer-events:none}
+#aaintro.on{visibility:visible;pointer-events:auto}
+#aaintro .ai-media,#aaintro .ai-veil,#aaintro .ai-veil2{position:absolute;inset:0}
+#aaintro .ai-veil2{background:radial-gradient(ellipse 30% 24% at 50% 27%,rgba(17,41,74,.34) 0%,rgba(17,41,74,.14) 55%,rgba(17,41,74,0) 100%);opacity:0;transition:opacity var(--ai-mark,1.8s) ease}
+#aaintro.mono .ai-veil2{opacity:1}
+@media (max-aspect-ratio:1/1){#aaintro .ai-veil2{background:radial-gradient(ellipse 62% 18% at 50% 25%,rgba(17,41,74,.3) 0%,rgba(17,41,74,.12) 55%,rgba(17,41,74,0) 100%)}}
+#aaintro video,#aaintro .ai-still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;border:0}
+#aaintro .ai-still{opacity:0;transition:opacity .9s ease}
+#aaintro.still .ai-still{opacity:1}
+#aaintro .ai-veil{background:radial-gradient(ellipse 60% 45% at 50% 50%,rgba(17,41,74,.26) 0%,rgba(17,41,74,0) 100%),linear-gradient(180deg,rgba(17,41,74,.22) 0%,rgba(17,41,74,0) 24%,rgba(17,41,74,0) 68%,rgba(17,41,74,.34) 100%)}
+#aaintro .ai-mark{position:absolute;left:50%;top:27%;transform:translate(-50%,-50%);text-align:center;color:#F7F4ED;opacity:0;transition:opacity var(--ai-mark,1.8s) ease}
+#aaintro.mono .ai-mark{opacity:1}
+#aaintro .ai-mono{font-family:'Bodoni Moda',Georgia,serif;font-weight:500;font-size:clamp(52px,6.6vw,104px);line-height:1;letter-spacing:.01em;margin:0;text-shadow:0 2px 34px rgba(17,41,74,.5)}
+#aaintro .ai-mono i{color:#C2577F;font-size:.8em;margin:0 .1em}
+#aaintro .ai-rule{display:block;width:64px;height:1px;background:#A88A57;margin:24px auto 0}
+#aaintro .ai-skip{position:absolute;right:max(22px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));min-height:44px;min-width:44px;padding:0 8px;margin:0;background:none;border:0;border-radius:0;color:#F7F4ED;font-family:'Jost',system-ui,sans-serif;font-weight:400;font-size:11px;line-height:44px;letter-spacing:.32em;text-transform:uppercase;cursor:pointer;opacity:0;transition:opacity .8s ease,color .3s ease;text-shadow:0 1px 12px rgba(17,41,74,.55);-webkit-tap-highlight-color:transparent}
+#aaintro .ai-skip::after{content:"";position:absolute;left:8px;right:calc(8px + .32em);bottom:11px;height:1px;background:rgba(247,244,237,.55)}
+#aaintro.live .ai-skip{opacity:1}
+#aaintro .ai-skip:hover{color:#A9C9DF}
+#aaintro .ai-skip:focus{outline:none}
+#aaintro .ai-skip:focus-visible{outline:1px solid #F7F4ED;outline-offset:2px}
+#aaintro.ai-dissolve{opacity:0;transition:opacity var(--ai-dissolve,1.2s) cubic-bezier(.45,0,.2,1);pointer-events:none}
+#aaintro.ai-dissolve.ai-fast{transition-duration:var(--ai-fast,.6s)}
+#gate.ai-out{opacity:0;transition:opacity .7s ease;pointer-events:none}
+[data-ai-focus]:focus{outline:none}
+@media (max-aspect-ratio:1/1){#aaintro .ai-mark{top:25%}#aaintro .ai-mono{font-size:clamp(60px,15vw,96px)}}
+@media (max-width:700px){#aaintro .ai-skip{right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom))}}
