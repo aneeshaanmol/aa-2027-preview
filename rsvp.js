@@ -99,7 +99,7 @@ $('rsvpform').addEventListener('submit',function(e){e.preventDefault();
   er.textContent='';$('savebtn').disabled=true;
   AA.call('submit',{partyId:data.partyId,name:typed,guests:gs,party:{notes:$('com').value}}).then(function(r){
     $('savebtn').disabled=false;
-    if(r&&r.ok){$('thanksline').textContent='Thank you, your RSVP is saved.';show('s4')}
+    if(r&&r.ok){$('thanksline').textContent=$('thanksline').getAttribute('data-msg')||'Thank you, your RSVP is saved.';show('s4')}
     else er.textContent=(r&&r.error==='closed')?'RSVPs are now closed. Please email aneesha.anmol@gmail.com.':'Sorry, that did not save. Please try again.';
   }).catch(function(){$('savebtn').disabled=false;er.textContent='We could not reach the RSVP service. Please try again.'});
 });
