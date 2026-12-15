@@ -43,7 +43,7 @@
 #aaintro.v5 .ai-skip::after{background:rgba(24,54,91,.45)}
 #aaintro.v5.win .ai-skip{color:#F7F4ED;text-shadow:0 1px 12px rgba(17,41,74,.55);transition:color .6s ease 1.15s}
 #aaintro.v5.win .ai-skip::after{background:rgba(247,244,237,.55)}
-@media (prefers-reduced-motion:reduce){#aaintro.v5 *{animation:none!important}}
+@media (prefers-reduced-motion:reduce){#aaintro.v5:not(.rm) *{animation:none!important}}
 
 /* v6 (INTRO_REVEAL_HOME_V6): no hotel image. The overlay itself is clear; an ivory paper layer covers the page and an infinity-shaped
    hole (plus a late circle that clears the centre pinch) grows in it until the live home page is fully revealed. No opacity here

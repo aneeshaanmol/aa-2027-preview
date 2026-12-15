@@ -383,6 +383,40 @@ input::placeholder,textarea::placeholder{text-overflow:ellipsis}
 .mainnav ul a.on::before{content:none}
 }
 
+/* Dec 15 (RSVP_BTN_NO_PINK): the navy RSVP button is plain navy with ivory text in every state and page. Soft-blue hover only where a real hover exists. */
+.mainnav a.navrsvp,.mainnav a.navrsvp.on,.mainnav a.navrsvp[aria-current],.mainnav a.navbtn,.mainnav a.navbtn.on,.mainnav a.navbtn[aria-current],.mainnav ul a.navbtn,.mainnav ul a.navbtn.on{background:#18365B;border-color:#18365B;color:#F7F4ED;box-shadow:none;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.mainnav a.navrsvp::after,.mainnav a.navbtn::after{content:none!important}
+.mainnav a.navrsvp:focus-visible,.mainnav a.navbtn:focus-visible{outline:2px solid #A9C9DF;outline-offset:2px}
+.mainnav a.navrsvp:focus:not(:focus-visible),.mainnav a.navbtn:focus:not(:focus-visible){outline:none}
+@media (hover:hover){
+.mainnav a.navrsvp:hover,.mainnav a.navrsvp.on:hover,.mainnav a.navbtn:hover,.mainnav a.navbtn.on:hover,.mainnav ul a.navbtn:hover,.mainnav ul a.navbtn.on:hover{background:#A9C9DF;border-color:#A9C9DF;color:#18365B}
+}
+@media (hover:none){
+.mainnav a.navrsvp:hover,.mainnav a.navrsvp:active,.mainnav a.navrsvp:focus,.mainnav a.navbtn:hover,.mainnav a.navbtn:active,.mainnav a.navbtn:focus,.mainnav ul a.navbtn:hover,.mainnav ul a.navbtn:active,.mainnav ul a.navbtn:focus{background:#18365B;border-color:#18365B;color:#F7F4ED;box-shadow:none}
+}
+
+/* Dec 15 (RSVP_PAGE_GAP): the Visa page tab clears the greeting above it. */
+.rsvp-greeting #s3>.ph2.rsvp-dear:has(+ .partyline[hidden]){margin-bottom:30px}
+.rsvp-greeting #s3>.partyline{margin-bottom:30px}
+@media (max-width:760px){.rsvp-greeting #s3>.ph2.rsvp-dear:has(+ .partyline[hidden]){margin-bottom:32px}.rsvp-greeting #s3>.partyline{margin-bottom:32px}}
+
+/* Dec 15 (MENU_ITEM_CENTER): the open menu had a 26px gap under every label, so text looked high between its hairlines. No gap, equal padding, and the trailing letter-space is offset so caps look centered. */
+@media (max-width:900px){
+.mainnav ul,.mainnav.nomono ul{gap:0!important}
+.mainnav ul a:not(.navbtn){padding:19px 0 19px;line-height:24px;text-indent:.16em}
+}
+
+/* Dec 15 (GUIDE_CARD_CENTER): Plan Your Weekend cards no longer reserve a row for the removed description. */
+.gsteps a{grid-template-rows:auto;align-content:center;align-items:center}
+.gsteps a .ga{margin-top:0}
+@media (min-width:761px){.gsteps a{grid-template-rows:auto auto auto;row-gap:10px;align-content:center}}
+@media (max-width:760px){
+.gsteps a{grid-template-columns:44px 1fr 28px;grid-template-rows:auto;row-gap:0;min-height:68px;padding:14px 18px;align-items:center}
+.gsteps .gn{grid-row:1;grid-column:1}
+.gsteps .gt{grid-row:1;grid-column:2}
+.gsteps .ga{grid-row:1;grid-column:3;margin:0}
+}
+
 /* Dec 14 (OUTFIT_ANCHOR_FIX): outfit sections clear the sticky header when linked to directly. */
 .outfit{scroll-margin-top:calc(var(--navh,70px) + 16px)}
 
