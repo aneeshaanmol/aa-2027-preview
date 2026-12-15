@@ -30,9 +30,14 @@ AA.call=function(action,payload){
   if(!AA.backend){return Promise.resolve(window.AA_DEMO_API?window.AA_DEMO_API(payload):{ok:false,error:'no demo'})}
   return fetch(AA.backend,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)}).then(function(r){return r.json()});
 };
+/* Dec 15: with a live backend, a stored unlock is checked with Apps Script once per browser session (not on every page),
+   so returning guests do not wait on the network for each page. A network error keeps the saved unlock and just shows the gate. */
+var SKEY='aa_gate_ok';
+function sessOk(t){try{return !!t&&sessionStorage.getItem(SKEY)===t}catch(e){return false}}
+function sessSet(t){try{sessionStorage.setItem(SKEY,t)}catch(e){}}
 function verify(tok){
   if(!AA.backend)return Promise.resolve(tok===AA.hash);
-  return fetch(AA.backend,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'auth',pw:tok})}).then(function(r){return r.json()}).then(function(j){return !!j.ok}).catch(function(){return false});
+  return fetch(AA.backend,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'auth',pw:tok})}).then(function(r){return r.json()}).then(function(j){if(j.ok)sessSet(tok);return j.ok?true:false}).catch(function(){return null});
 }
 function lock(){de.classList.add('locked');if(!OFF)de.classList.add('aa-gated')}
 function unlock(){de.classList.remove('locked');de.classList.remove('aa-gated')}
@@ -43,8 +48,8 @@ else{
   var tok=AA.token();
   if(!tok)lock();
   else if(AA.backend){
-    lock();
-    verify(tok).then(function(ok){if(!ok){forget();lock();build()}else unlock()});
+    if(sessOk(tok))unlock();
+    else{lock();verify(tok).then(function(ok){if(ok)unlock();else{if(ok===false)forget();lock();build()}})}
   }else if(tok!==AA.hash){forget();lock()}
   else unlock();
 }
@@ -60,7 +65,7 @@ function build(){
       if(AA.onUnlock&&AA.onUnlock(g))return;
       unlock();g.remove();
       /* Stay on the page the guest asked for (e.g. /schedule), now unlocked. */
-      location.reload()}else{er.textContent='That password is not quite right. Please try again.';}});
+      location.reload()}else{er.textContent=ok===null?'We could not check the password just now. Please try again in a moment.':'That password is not quite right. Please try again.';}});
   });
   setTimeout(function(){var i=document.getElementById('gpw');if(i)i.focus()},50);
 }
