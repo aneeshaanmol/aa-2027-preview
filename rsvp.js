@@ -3,7 +3,7 @@
 var RSVP_RESTRELAX=false; // Dec 2: removed from the RSVP form at Aneesha's request; set true to restore. The schedule page is unchanged.
 // Dec 2: hide family names on the guest-facing page, show a Dear greeting, and enlarge each guest name. Set false to restore the previous Welcome line.
 var RSVP_GREETING=true;
-var EV_ALL=[["sangeet","Sunset Sangeet","Sun, June 6 · 5:00 PM"],["haldi","The Haldi Health Club","Mon, June 7 · 10:00 AM"],["wedding","The Wedding Ceremony","Mon, June 7 · 6:30 PM"],["restrelax","Rest &amp; Relax, with a light lunch","Tue, June 8 · Daytime"],["blueroom","The Blue Room (cocktails &amp; reception)","Tue, June 8 · 7:00 PM"]];
+var EV_ALL=[["sangeet","The Sunset Sangeet","Sun, June 6 · 5:00 PM"],["haldi","The Haldi Health Club","Mon, June 7 · 10:00 AM"],["wedding","The Wedding Ceremony","Mon, June 7 · 6:30 PM"],["restrelax","Rest &amp; Relax, with a light lunch","Tue, June 8 · Daytime"],["blueroom","The Blue Room (cocktails &amp; reception)","Tue, June 8 · 7:00 PM"]];
 var EV=RSVP_RESTRELAX?EV_ALL:EV_ALL.filter(function(e){return e[0]!=="restrelax"});
 var $=function(id){return document.getElementById(id)};
 var typed='',data=null,uid=0;
