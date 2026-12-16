@@ -383,6 +383,10 @@ input::placeholder,textarea::placeholder{text-overflow:ellipsis}
 .mainnav ul a.on::before{content:none}
 }
 
+/* Dec 15 (NAMES_WEIGHT=stroke): thicker couple names only. "in Greece" keeps the original weight. Monogram untouched. */
+.htitle h1{-webkit-text-stroke:.6px currentColor}
+.htitle h1 em{font-weight:400;font-variation-settings:normal;-webkit-text-stroke:0}
+
 /* Dec 15 (GATE_MOBILE_COMPACT): phones only. Tighter spacing inside the gate card and the card lifted so the hotel pools show below it. Text, fonts, frame and colors unchanged. */
 @media (max-width:760px){
 #gate{padding-bottom:calc(20px + 15vh)}
