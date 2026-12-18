@@ -107,4 +107,102 @@ $('rsvpform').addEventListener('submit',function(e){e.preventDefault();
     else er.textContent=(r&&r.error==='closed')?'RSVPs are now closed. Please email aneesha.anmol@gmail.com.':'Sorry, that did not save. Please try again.';
   }).catch(function(){$('savebtn').disabled=false;er.textContent='We could not reach the RSVP service. Please try again.'});
 });
+
+/* RSVP_MULTI_EMAIL start */
+// Dec 18 (RSVP_MULTI_EMAIL): up to 5 confirmation emails. Rows, "+ Add another email", REMOVE, comma/semicolon lists, checks every address.
+(function(){
+var MAX=5,list=$('cemlist'),add=$('cemadd'),form=$('rsvpform');
+if(!list||!add||!form)return;
+var EMAIL_RE=/^[^@\s,;]+@[^@\s,;]+\.[^@\s,;]+$/;
+function rows(){return Array.prototype.slice.call(list.querySelectorAll('.cemrow'))}
+function inputs(){return rows().map(function(r){return r.querySelector('input')})}
+function refresh(){var r=rows();add.hidden=r.length>=MAX;add.disabled=!inputs()[0]||inputs()[0].disabled;
+  r.forEach(function(row){var b=row.querySelector('.cemremove');if(b){b.hidden=r.length<2;b.disabled=add.disabled}});}
+function addRow(focus){
+  if(rows().length>=MAX)return null;
+  var row=document.createElement('div');row.className='cemrow';
+  var inp=document.createElement('input');inp.className='ceminput';inp.type='text';inp.inputMode='email';inp.autocomplete='email';inp.autocapitalize='off';inp.spellcheck=false;inp.maxLength=254;inp.placeholder='partner@example.com';inp.setAttribute('aria-label','Another email for your confirmation');
+  var rm=document.createElement('button');rm.type='button';rm.className='cemremove';rm.textContent='Remove';rm.setAttribute('aria-label','Remove this email');
+  rm.addEventListener('click',function(){row.parentNode.removeChild(row);refresh();add.focus()});
+  row.appendChild(inp);row.appendChild(rm);list.appendChild(row);refresh();
+  if(focus)inp.focus();
+  return inp;
+}
+// split one box that holds several comma/semicolon separated addresses across rows
+function spread(inp){
+  if(!inp||!/[,;]/.test(inp.value))return;
+  var parts=inp.value.split(/[,;]/).map(function(x){return x.trim()}).filter(Boolean);
+  inp.value=parts.shift()||'';
+  var all=rows(),idx=all.indexOf(inp.parentNode);
+  parts.forEach(function(p){
+    var next=null;
+    for(var k=idx+1;k<rows().length;k++){var n=inputs()[k];if(!n.value.trim()){next=n;break}}
+    if(!next){ if(rows().length>=MAX){next=null} else { next=addRow(false); } }
+    if(next){ if(!next.value.trim())next.value=p; else next.value=next.value+', '+p; idx=rows().indexOf(next.parentNode);}
+    else { inp.value=inp.value?(inp.value+', '+p):p; }
+  });
+  refresh();
+}
+function spreadAll(){inputs().forEach(spread)}
+add.addEventListener('click',function(){addRow(true)});
+list.addEventListener('paste',function(e){
+  var t=(e.clipboardData||window.clipboardData).getData('text')||'';
+  if(!/[,;]/.test(t))return;
+  e.preventDefault();
+  var inp=e.target; if(inp.value.trim())inp.value=inp.value.trim()+', '+t; else inp.value=t;
+  spread(inp);
+});
+list.addEventListener('blur',function(e){if(e.target&&e.target.tagName==='INPUT')spread(e.target)},true);
+list.addEventListener('input',function(e){if(e.target&&e.target.tagName==='INPUT'&&/[,;]\s*$/.test(e.target.value)===false&&/[,;]\s*\S/.test(e.target.value))spread(e.target)});
+// collect, clean and check every address; duplicates (any letter case) are kept once
+function collect(){
+  spreadAll();
+  var out=[],seen={},bad=null,count=0;
+  inputs().forEach(function(inp){
+    inp.value.split(/[,;]/).map(function(x){return x.trim()}).filter(Boolean).forEach(function(v){
+      count++;
+      if(!EMAIL_RE.test(v)){if(!bad)bad=inp;return}
+      var k=v.toLowerCase(); if(seen[k])return; seen[k]=1; out.push(v);
+    });
+  });
+  return {list:out,bad:bad,tooMany:out.length>MAX};
+}
+window.AA_CEM_COLLECT=collect;
+// runs in the capture phase, before the existing submit handler; stops the submit when an address needs checking
+form.addEventListener('submit',function(e){
+  var er=$('saveerr'),c=collect(),msg='';
+  if(c.bad)msg=inputs().filter(function(i){return i.value.trim()}).length>1?'Please check each email address for your confirmation, or leave them blank.':'Please check the email address for your confirmation, or leave it blank.';
+  else if(c.tooMany)msg='Please enter up to '+MAX+' email addresses for your confirmation.';
+  form.removeAttribute('data-cem');
+  if(msg){e.preventDefault();e.stopImmediatePropagation();if(er)er.textContent=msg;if(c.bad)c.bad.focus();return}
+  if(er&&/^Please (check (each|the) email|enter up to)/.test(er.textContent))er.textContent='';
+  if(c.list.length)form.setAttribute('data-cem',c.list.join(', '));
+},true);
+// the existing handler sends payload.email from the first box; swap in the cleaned list of every address
+if(window.fetch){
+  var origFetch=window.fetch;
+  window.fetch=function(input,init){
+    try{
+      if(init&&typeof init.body==='string'&&init.body.charAt(0)==='{'){
+        var o=JSON.parse(init.body);
+        if(o&&o.action==='submit'){
+          var v=form.getAttribute('data-cem');
+          if(v)o.email=v; else delete o.email;
+          init=Object.assign({},init,{body:JSON.stringify(o)});
+        }
+      }
+    }catch(x){}
+    return origFetch.call(this,input,init);
+  };
+}
+// a freshly loaded form starts with one empty box (never prefilled); also follows the closed state of the form
+var g=$('guests');
+if(g&&window.MutationObserver)new MutationObserver(function(){
+  rows().slice(1).forEach(function(r){r.parentNode.removeChild(r)});
+  inputs().forEach(function(i){i.value=''});
+  refresh();
+}).observe(g,{childList:true});
+refresh();
+})();
+/* RSVP_MULTI_EMAIL end */
 })();
