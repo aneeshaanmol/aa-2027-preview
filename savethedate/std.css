@@ -1,0 +1,142 @@
+/* Dec 17 2026: Save the Date page (SAVETHEDATE_PAGE). Loads after ../styles.css and ../readability.css.
+   Fonts Bodoni Moda + Jost only, palette only, flat inks, no opacity. */
+.std{background:var(--ivory)}
+.stdmain{max-width:640px;margin:0 auto;padding:44px 24px 20px;text-align:center}
+.stdhead{padding:0 0 26px}
+.stdhead h1{font-size:84px;line-height:.98;letter-spacing:-.025em;margin-top:18px}
+.stdhead h1 .sc{font-style:italic}
+.stdhead .rule{margin:22px auto 22px}
+.stddate{font-family:var(--sans);font-weight:400;font-size:15px;letter-spacing:.24em;text-transform:uppercase;color:var(--navy)}
+.stddate sup{font-size:.62em;letter-spacing:.08em;vertical-align:.5em;line-height:0}
+.stddate .sep{color:var(--pink);margin:0 .25em}
+.stdpair{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0 auto}
+.stdpair img{width:100%;height:100%;aspect-ratio:2/3;object-fit:cover}
+.stdform{background:var(--blue-l);margin:30px -24px 0;padding:44px 36px 48px;text-align:left}
+.stdform form,.stdform .done{max-width:520px;margin:0 auto}
+.stdform h2{font-size:38px;line-height:1.05;text-align:center;margin-bottom:34px}
+.stdform h2 .sc{font-style:italic}
+.stdform .f{margin:0 0 24px;border:0;padding:0;min-width:0}
+.stdform label,.stdform legend{display:block;font-family:var(--sans);font-weight:400;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--pink);margin-bottom:6px;padding:0;line-height:1.5}
+.stdform label b,.stdform legend b{font-weight:500;color:var(--pink)}
+.stdform .hint{font-size:15px;color:var(--soft);margin:0 0 6px;line-height:1.5}
+.stdform input[type=text],.stdform input[type=email],.stdform textarea{font-size:18px;line-height:1.5;color:var(--navy);padding:10px 2px;border-bottom:1px solid var(--navy);background:transparent}
+.stdform textarea{font-family:var(--sans);font-weight:300;resize:vertical;min-height:96px;border:0;border-bottom:1px solid var(--navy)}
+.stdform input:focus,.stdform textarea:focus{outline:none;border-bottom-color:var(--pink)}
+.stdform .f.bad input,.stdform .f.bad textarea{border-bottom-color:var(--pink)}
+.stdform .err{font-size:14.5px;color:var(--pink);margin:6px 0 0;line-height:1.45}
+.stdform .opt{margin-top:34px}
+.stdform .opt legend{font-size:14px;letter-spacing:.16em}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.stdform .ch{margin:0;display:block;cursor:pointer;letter-spacing:0;text-transform:none;font-size:16px;color:var(--navy)}
+.ch input{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.ch span{display:flex;align-items:center;justify-content:center;min-height:54px;padding:10px 12px;border:1px solid var(--navy);background:transparent;color:var(--navy);font-family:var(--sans);font-weight:400;font-size:16.5px;line-height:1.25;text-align:center}
+.ch input:checked+span{background:var(--navy);color:var(--ivory)}
+.ch input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
+@media (hover:hover){.ch span:hover{background:var(--blue);border-color:var(--blue);color:var(--navy)}.ch input:checked+span:hover{background:var(--navy);border-color:var(--navy);color:var(--ivory)}}
+.hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.stdform .btn{width:100%;margin-top:6px;background:var(--navy);color:var(--ivory);border-color:var(--navy);cursor:pointer}
+.stdform .btn:hover{background:var(--navy);color:var(--ivory)}
+@media (hover:hover){.stdform .btn:hover{background:var(--blue);border-color:var(--blue);color:var(--navy)}}
+.stdform .btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.stdform .btn[disabled]{cursor:progress;background:var(--navy);color:var(--ivory)}
+.stdform .msg{margin-top:16px;font-size:16px;color:var(--pink);text-align:center;line-height:1.5}
+.stdform .msg a{color:var(--pink)}
+.stdform .done{text-align:center;padding:10px 0 6px;outline:none}
+.stdform .done h2{margin-bottom:0}
+.stdform .done .rule{margin:20px auto}
+.stdform .done p{font-size:18px;color:var(--soft)}
+.stdwide{margin:0 -24px}
+.stdwide img{width:100%;height:auto}
+.stdlogo{padding:34px 0 8px}
+.stdlogo img{width:150px;height:auto;margin:0 auto}
+.stdvid{margin:10px 0 36px;font-family:var(--sans);font-size:16px;letter-spacing:.2em;text-transform:uppercase}
+.stdvid a{color:var(--navy);text-decoration-color:var(--gold)}
+.stdvid i{font-style:normal;margin-left:.3em}
+@media (hover:hover){.stdvid a:hover,.stdfoot a:hover{color:var(--pink)}}
+.stdvideo{margin:6px auto 0;max-width:340px}
+.stdvideo video{width:100%;height:auto;aspect-ratio:604/1280;background:var(--navy)}
+.vpage .stdvid{margin-top:26px}
+.stdfoot{text-align:center;padding:26px 24px 40px;border-top:1px solid var(--line);max-width:640px;margin:0 auto;font-size:14.5px;color:var(--soft);line-height:1.7}
+.stdfoot a{color:var(--soft)}
+@media (max-width:640px){
+.stdmain{padding:30px 16px 14px}
+.stdhead h1{font-size:52px}
+.stdhead .rule{margin:18px auto}
+.stddate{font-size:12.5px;letter-spacing:.16em}
+.stdform{margin:24px -16px 0;padding:34px 22px 38px}
+.stdform h2{font-size:31px;margin-bottom:28px}
+.choices{grid-template-columns:1fr;gap:8px}
+.ch span{min-height:52px;justify-content:flex-start;padding:10px 16px}
+.stdwide{margin:0 -16px}
+}
+.vpage .stdhead h1{font-size:60px}
+
+/* Dec 17 v2 (crop + overlay): photo crops measured from the Canva page (same box aspect and image offset on
+   mobile and desktop; Canva scales its layout uniformly). Title and dates sit over the photos like the original.
+   Legibility: navy ink on the pale sky area (halo removed in v5). No opacity. */
+.stdmain{max-width:872px}
+.stdhero{max-width:730px;margin:0 auto;container-type:inline-size}
+.heroin{position:relative;padding-top:10.6cqw}
+.stdtitle{position:absolute;left:0;right:0;top:-1.2cqw;margin:0;z-index:2;font-family:var(--serif);font-weight:400;font-size:15.2cqw;line-height:1;letter-spacing:-.02em;color:var(--navy);text-align:center}
+.stdtitle .sc{font-style:italic}
+.stddate{position:absolute;left:0;right:0;top:calc(10.6cqw + 4.4cqw);z-index:2;margin:0;font-family:var(--serif);font-weight:500;font-size:3.9cqw;line-height:1.2;white-space:nowrap;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);text-align:center}
+.stddate sup{font-size:.6em;vertical-align:.55em;line-height:0;letter-spacing:.04em}
+.stddate .sep{color:var(--navy);margin:0 .3em}
+.stdpair{display:flex;gap:0;margin:0}
+.crop{position:relative;overflow:hidden;margin:0}
+.crop img{position:absolute;max-width:none;height:auto}
+.stdpair .cl{width:50.55%;aspect-ratio:369/373}
+.stdpair .cl img{left:-24.39%;top:-43.43%;width:133.06%}
+.stdpair .cr{width:49.45%;aspect-ratio:361/373}
+.stdpair .cr img{left:0;top:-27.88%;width:106.93%}
+.stdwide.cw{max-width:824px;margin:0 auto;aspect-ratio:824/488}
+.stdwide.cw img{left:-1.58%;top:0;width:103.16%;height:auto}
+.stdform{max-width:730px;margin:30px auto 0}
+@media (max-width:640px){
+.stdmain{padding-top:10px}
+.stdtitle{font-size:15.6cqw}
+.stddate{font-size:4.8cqw;top:calc(10.6cqw + 3cqw);letter-spacing:.04em;line-height:1.18}
+.stddate .sep{display:none}
+.stddate{white-space:normal}
+.stddate .dl{display:block}
+.stdform{margin:24px -16px 0}
+.stdwide.cw{margin:0}
+}
+
+/* Dec 17 v3 (text bump, pt437u): about 15 to 20% larger small text for easier reading, mobile first.
+   Title and photo crops unchanged. No opacity (halo removed in v5). */
+.stddate{font-size:4.25cqw;letter-spacing:.025em}
+.stdform h2{font-size:44px}
+.stdform label{font-size:15px;letter-spacing:.18em}
+.stdform legend,.stdform .opt legend{font-size:16px;letter-spacing:.14em}
+.stdform .hint{font-size:17px}
+.stdform input[type=text],.stdform input[type=email],.stdform textarea{font-size:19px}
+.ch span{font-size:19px;min-height:58px}
+.stdform .btn{font-size:15px;letter-spacing:.24em;min-height:58px}
+.stdform .err{font-size:16.5px}
+.stdform .msg{font-size:18px}
+.stdform .done p{font-size:20px}
+.stdvid{font-size:18.5px;letter-spacing:.17em}
+.stdfoot{font-size:16.5px}
+.vpage .eyebrow{font-size:15px}
+@media (max-width:640px){
+.stddate{font-size:5.6cqw;top:calc(10.6cqw + 2.8cqw);line-height:1.16}
+.stdform h2{font-size:35px}
+.stdform label{font-size:15px;letter-spacing:.15em}
+.stdform legend,.stdform .opt legend{font-size:16px;letter-spacing:.12em}
+.stdform .hint{font-size:17px}
+.stdform .btn{font-size:15.5px;letter-spacing:.22em}
+.stdvid{font-size:18px;letter-spacing:.14em}
+.vpage .eyebrow{font-size:14px}
+}
+
+/* Dec 17 v4 (pt438u): mobile date back on one line, same text as desktop, as large as fits the photo pair
+   (pair width = 100vw - 32px) with a small margin; sits on the sky above the heads. Desktop unchanged. */
+@media (max-width:640px){
+.stddate{white-space:nowrap;font-size:clamp(11px,calc((100vw - 32px) * .041),17px);letter-spacing:.02em;line-height:1.2;top:calc(10.6cqw + 3.4cqw)}
+.stddate .sep{display:inline}
+.stddate .dl{display:inline}
+}
+
+/* Dec 17 v5 (pt439u): no halo. Title and dates are plain flat navy like the original. */
+.stdtitle,.stddate{text-shadow:none}
