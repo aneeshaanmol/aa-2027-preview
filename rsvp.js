@@ -44,7 +44,7 @@ $('lookup').addEventListener('submit',function(e){e.preventDefault();
 });
 $('picks').addEventListener('click',function(e){var b=e.target.closest('.pick');if(b)load(b.getAttribute('data-p'))});
 $('back').addEventListener('click',function(){show('s1')});
-$('again').addEventListener('click',function(){$('fn').value='';$('ln').value='';show('s1')});
+if($('again'))$('again').addEventListener('click',function(){$('fn').value='';$('ln').value='';show('s1')});
 function load(pid){AA.call('party',{partyId:pid,name:typed}).then(function(r){
   if(!r||!r.ok){msg('Could not open that invitation.','err');show('s1');return}
   data=r;render();show('s3')})}
