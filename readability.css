@@ -489,3 +489,26 @@ input::placeholder,textarea::placeholder{text-overflow:ellipsis}
 .strip.xs:not(.gstrip) figcaption{font-size:18px;padding:10px 4px 13px;white-space:nowrap}
 .strip.xs:not(.gstrip) figure:nth-child(2){transform:translateY(18px)}
 }
+
+/* Dec 18 (LARGER_TYPE_SCALE_V2): approved Proposed v2. Body copy +1.5 to +2px, line-height 1.65 to 1.7. */
+.ch p{font-size:20px;line-height:1.7}
+.ev p{font-size:20.5px;line-height:1.7}
+.faq details p{font-size:20px;line-height:1.7}
+.stayc:nth-child(2) p,.steps p{font-size:20px;line-height:1.7}
+.recs li p,.card p{font-size:19.5px;line-height:1.7}
+.note{font-size:17.5px;line-height:1.7}
+/* A&A Story chapter titles larger; desktop polaroids larger (1101px and up only, so the tablet layout from 761 to 1100px keeps its current columns). */
+.ch h3{font-size:40px}
+@media (min-width:1101px){
+ .ch .pola{width:171px}
+ .ch{grid-template-columns:56px 192px 226px minmax(0,1fr)}
+}
+@media (max-width:760px){
+ .ch p{font-size:19px;line-height:1.7}
+ .ev p{font-size:19.5px;line-height:1.7}
+ .faq details p{font-size:19px;line-height:1.7}
+ .stayc:nth-child(2) p,.steps p{font-size:19px;line-height:1.7}
+ .recs li p,.card p{font-size:18.5px;line-height:1.7}
+ .note{font-size:17px;line-height:1.7}
+ .ch h3{font-size:31px}
+}
