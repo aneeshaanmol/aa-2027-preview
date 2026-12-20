@@ -32,6 +32,7 @@ $('lookup').addEventListener('submit',function(e){e.preventDefault();
   var n=names();
   if(REQUIRE_FIRST_AND_LAST&&(!n.first||!n.last)){needBoth();return}
   typed=(n.first+' '+n.last).trim();msg('Looking…');
+  if(window.__aaLookupAllowed&&!window.__aaLookupAllowed(n.first,n.last))return;
   AA.call('lookup',{name:typed,first:n.first,last:n.last}).then(function(r){
     if(r&&r.error===NEED_BOTH){needBoth();return}
     if(!r||!r.ok){msg('Something went wrong. Please try again, or email aneesha.anmol@gmail.com.','err');return}
@@ -47,7 +48,7 @@ $('back').addEventListener('click',function(){show('s1')});
 if($('again'))$('again').addEventListener('click',function(){$('fn').value='';$('ln').value='';show('s1')});
 function load(pid){AA.call('party',{partyId:pid,name:typed}).then(function(r){
   if(!r||!r.ok){msg('Could not open that invitation.','err');show('s1');return}
-  data=r;render();show('s3')})}
+  data=r;if(window.__aaOwnParty)window.__aaOwnParty(r,typed);render();show('s3')})}
 function tog(name,val,cur,label,cls){return '<label><input type="radio" name="'+name+'" value="'+val+'"'+(cur===val?' checked':'')+'><span'+(cls?' class="'+cls+'"':'')+'>'+label+'</span></label>'}
 function render(){
   var first=data.guests[0];
@@ -103,7 +104,7 @@ $('rsvpform').addEventListener('submit',function(e){e.preventDefault();
   var payload={partyId:data.partyId,name:typed,guests:gs,party:{notes:$('com').value}};if(em)payload.email=em;
   AA.call('submit',payload).then(function(r){
     $('savebtn').disabled=false;
-    if(r&&r.ok){$('thanksline').textContent=$('thanksline').getAttribute('data-msg')||'Thank you, your RSVP is saved.';show('s4')}
+    if(r&&r.ok){if(window.__aaOwnParty)window.__aaOwnParty(data,typed);$('thanksline').textContent=$('thanksline').getAttribute('data-msg')||'Thank you, your RSVP is saved.';show('s4')}
     else er.textContent=(r&&r.error==='closed')?'RSVPs are now closed. Please email aneesha.anmol@gmail.com.':'Sorry, that did not save. Please try again.';
   }).catch(function(){$('savebtn').disabled=false;er.textContent='We could not reach the RSVP service. Please try again.'});
 });
@@ -205,4 +206,50 @@ if(g&&window.MutationObserver)new MutationObserver(function(){
 refresh();
 })();
 /* RSVP_MULTI_EMAIL end */
+
+/* RSVP_LOOKUP_LIMIT start */
+// Dec 20: limit how many different names can be searched on one device. Own party names always work. Turning RSVP_LOOKUP_LIMIT off in build.py removes this block.
+(function(){
+var LIMIT=3;
+var KEY='aa_rsvp_lookups_v1';
+var LIMIT_MSG="You've reached the search limit on this device. You can still reopen your own RSVP by entering your name, or email aneesha.anmol@gmail.com for help.";
+var mem=null;
+function norm(s){s=String(s==null?'':s).toLowerCase();try{s=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'')}catch(e){}return s.replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim()}
+function pair(f,l){return {f:norm(f),l:norm(l)}}
+function load(){
+  if(mem)return mem;
+  var st={tried:[],owned:[]};
+  try{var raw=window.localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);if(o&&Array.isArray(o.tried))st.tried=o.tried.filter(function(x){return x&&typeof x.f==='string'&&typeof x.l==='string'});if(o&&Array.isArray(o.owned))st.owned=o.owned.filter(function(x){return x&&typeof x.f==='string'&&typeof x.l==='string'})}}catch(e){}
+  mem=st;return st}
+function save(st){mem=st;try{window.localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function lev(a,b){
+  if(a===b)return 0;var m=a.length,n=b.length;if(!m)return n;if(!n)return m;
+  var prev=[],cur=[],i,j;for(j=0;j<=n;j++)prev[j]=j;
+  for(i=1;i<=m;i++){cur[0]=i;for(j=1;j<=n;j++){var c=a.charAt(i-1)===b.charAt(j-1)?0:1;cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+c)}var t=prev;prev=cur;cur=t}
+  return prev[n]}
+function close(a,b){
+  if(a.f===b.f&&a.l===b.l)return true;
+  if(a.f===b.f&&lev(a.l,b.l)<=2)return true;
+  if(a.l===b.l&&lev(a.f,b.f)<=2)return true;
+  return lev(a.f+' '+a.l,b.f+' '+b.l)<=2}
+function inOwned(p){return load().owned.some(function(o){return close(p,o)})}
+function addOwned(p){if(!p.f&&!p.l)return;var st=load();if(!st.owned.some(function(o){return o.f===p.f&&o.l===p.l})){st.owned.push(p);save(st)}}
+// Called before each lookup. Returns true if the lookup may go ahead.
+window.__aaLookupAllowed=function(first,last){
+  if(!(LIMIT>0))return true;
+  var p=pair(first,last);
+  if(!p.f||!p.l)return true;
+  if(inOwned(p))return true;
+  var st=load();
+  if(st.tried.some(function(t){return close(p,t)}))return true;
+  if(st.tried.length>=LIMIT){msg(LIMIT_MSG,'err');return false}
+  st.tried.push(p);save(st);return true};
+// Remember every member of a party this device opened or saved, so its own RSVP can always be reopened.
+window.__aaOwnParty=function(d,typedName){
+  try{
+    if(typedName){var t=String(typedName).trim(),i=t.indexOf(' ');if(i>0)addOwned(pair(t.slice(0,i),t.slice(i+1)))}
+    if(d&&d.guests)d.guests.forEach(function(g){addOwned(pair(g.first,g.last))});
+  }catch(e){}}
+})();
+/* RSVP_LOOKUP_LIMIT end */
 })();
